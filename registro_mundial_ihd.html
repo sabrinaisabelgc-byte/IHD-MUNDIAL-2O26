@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Registro · Servicio Juvenil Mundial 2026</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #061a10;
+  min-height: 100vh;
+}
+
+.screen { display: none; flex-direction: column; align-items: center; min-height: 100vh; }
+.screen.active { display: flex; }
+
+/* ── PANTALLA 1: HERO ── */
+#s-hero {
+  justify-content: flex-start;
+  padding: 0;
+  background: #061a10;
+}
+
+.hero-top {
+  width: 100%;
+  background: #0F6E56;
+  padding: 18px 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hero-logo { color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.3; }
+.hero-logo span { color: #9FE1CB; font-weight: 400; font-size: 11px; display: block; }
+.fifa-badge {
+  background: #fff;
+  color: #0F6E56;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 4px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+}
+
+.hero-body {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px 24px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.world-num {
+  font-size: 160px;
+  font-weight: 900;
+  color: #0F6E56;
+  opacity: 0.18;
+  line-height: 1;
+  margin-bottom: -60px;
+  user-select: none;
+  letter-spacing: -8px;
+}
+
+.hero-tag {
+  background: #1D9E75;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 16px;
+  border-radius: 20px;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.hero-title {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 8px;
+  position: relative;
+}
+.hero-title em { color: #1D9E75; font-style: normal; }
+
+.hero-sub {
+  color: #9FE1CB;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.cta-big {
+  width: 100%;
+  padding: 16px;
+  background: #1D9E75;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+  position: relative;
+}
+.cta-big:active { transform: scale(0.98); background: #0F6E56; }
+
+.hero-verse {
+  color: #5DCAA5;
+  font-size: 12px;
+  font-style: italic;
+  margin-top: 8px;
+  padding-bottom: 32px;
+}
+
+/* ── PANTALLA 2: FORMULARIO ── */
+#s-form {
+  justify-content: flex-start;
+  background: #061a10;
+  padding-bottom: 40px;
+}
+
+.form-header {
+  width: 100%;
+  background: #0F6E56;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.back-btn {
+  background: none;
+  border: none;
+  color: #9FE1CB;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+.form-header-text { color: #fff; font-size: 15px; font-weight: 800; }
+.form-header-text span { color: #9FE1CB; font-size: 12px; font-weight: 400; display: block; }
+
+.form-body {
+  width: 100%;
+  max-width: 440px;
+  padding: 24px 20px 0;
+}
+
+.form-section {
+  background: #0d2b1e;
+  border-radius: 16px;
+  padding: 20px 18px;
+  margin-bottom: 16px;
+  border: 1px solid #1a4a30;
+}
+.form-section h3 {
+  color: #9FE1CB;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+.field { margin-bottom: 14px; }
+.field:last-child { margin-bottom: 0; }
+label { display: block; font-size: 12px; font-weight: 700; color: #5DCAA5; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+input[type=text], input[type=tel], select {
+  width: 100%;
+  padding: 13px 14px;
+  background: #061a10;
+  border: 1.5px solid #1a4a30;
+  border-radius: 10px;
+  font-size: 15px;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+  appearance: none;
+}
+input[type=text]:focus, input[type=tel]:focus, select:focus { border-color: #1D9E75; }
+input::placeholder { color: #3a6650; }
+select option { background: #0d2b1e; color: #fff; }
+
+/* Photo upload */
+.photo-upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.photo-preview-wrap {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #061a10;
+  border: 2.5px dashed #1a4a30;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.photo-preview-wrap.has-photo { border: 2.5px solid #1D9E75; }
+.photo-preview-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.photo-icon { font-size: 36px; }
+.photo-hint { font-size: 11px; color: #3a6650; margin-top: 4px; }
+.btn-photo {
+  padding: 10px 20px;
+  background: transparent;
+  color: #1D9E75;
+  border: 1.5px solid #1D9E75;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-photo:active { background: #0d2b1e; }
+
+.btn-submit {
+  width: 100%;
+  padding: 16px;
+  background: #1D9E75;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+.btn-submit:active { background: #0F6E56; transform: scale(0.98); }
+
+/* ── PANTALLA 3: CONFIRMACIÓN ── */
+#s-confirm {
+  justify-content: center;
+  background: #061a10;
+  padding: 24px;
+  text-align: center;
+}
+
+.confirm-inner {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.confirm-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #0d2b1e;
+  border: 3px solid #1D9E75;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.confirm-circle img { width: 100%; height: 100%; object-fit: cover; }
+.confirm-circle .no-photo { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+
+.confirm-name {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+.confirm-team {
+  color: #1D9E75;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.confirm-card {
+  width: 100%;
+  background: #0d2b1e;
+  border: 1px solid #1a4a30;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.confirm-card .ball { font-size: 40px; margin-bottom: 10px; }
+
+.confirm-cta {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.confirm-cta em { color: #1D9E75; font-style: normal; }
+
+.confirm-date {
+  color: #9FE1CB;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.confirm-detail {
+  color: #5DCAA5;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.confirm-sticker-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1D9E75;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 8px 18px;
+  border-radius: 20px;
+}
+
+.confirm-verse {
+  color: #3a6650;
+  font-size: 12px;
+  font-style: italic;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.btn-otro {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  color: #1D9E75;
+  border: 1.5px solid #1D9E75;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 16px;
+}
+.btn-otro:active { background: #0d2b1e; }
+
+.counter-badge {
+  margin-top: 12px;
+  color: #3a6650;
+  font-size: 12px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ════════════ SCREEN 1: HERO ════════════ -->
+<div id="s-hero" class="screen active">
+  <div class="hero-top">
+    <div class="hero-logo">
+      ID Y HACED DISCÍPULOS
+      <span>Centro Evangelístico · Maracaibo</span>
+    </div>
+    <div class="fifa-badge">⚽ 2026</div>
+  </div>
+
+  <div class="hero-body">
+    <div class="world-num">26</div>
+
+    <div class="hero-tag">SERVICIO JUVENIL MUNDIALERO</div>
+
+    <h1 class="hero-title">
+      ¡Regístrate y gana tu<br><em>estampita Panini!</em>
+    </h1>
+
+    <p class="hero-sub">
+      Déjanos tus datos y tu foto.<br>
+      Asiste este viernes y llévate tu figurita<br>personalizada del Mundial 2026.
+    </p>
+
+    <button class="cta-big" onclick="showForm()">
+      ⚽ Quiero mi estampita →
+    </button>
+
+    <p class="hero-verse">"Id y haced discípulos a todas las naciones" — Mateo 28:19</p>
+  </div>
+</div>
+
+<!-- ════════════ SCREEN 2: FORM ════════════ -->
+<div id="s-form" class="screen">
+  <div class="form-header">
+    <button class="back-btn" onclick="showHero()">←</button>
+    <div class="form-header-text">
+      Tu registro
+      <span>Servicio Juvenil · Viernes 5 de junio</span>
+    </div>
+  </div>
+
+  <div class="form-body">
+
+    <div class="form-section">
+      <h3>📋 Tus datos</h3>
+      <div class="field">
+        <label>Nombre completo</label>
+        <input type="text" id="f-nombre" placeholder="¿Cómo te llamas?">
+      </div>
+      <div class="field">
+        <label>Teléfono / WhatsApp</label>
+        <input type="tel" id="f-tel" placeholder="+58 412 000 0000">
+      </div>
+      <div class="field">
+        <label>Tu equipo favorito del mundial</label>
+        <select id="f-equipo">
+          <option value="">— Elige tu equipo —</option>
+          <option>🇦🇷 Argentina</option>
+          <option>🇧🇷 Brasil</option>
+          <option>🇫🇷 Francia</option>
+          <option>🇪🇸 España</option>
+          <option>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra</option>
+          <option>🇩🇪 Alemania</option>
+          <option>🇵🇹 Portugal</option>
+          <option>🇲🇽 México</option>
+          <option>🇺🇸 Estados Unidos</option>
+          <option>🇨🇴 Colombia</option>
+          <option>🇺🇾 Uruguay</option>
+          <option>🇪🇨 Ecuador</option>
+          <option>🇻🇪 Venezuela</option>
+          <option>🇵🇪 Perú</option>
+          <option>🇨🇱 Chile</option>
+          <option>🇧🇴 Bolivia</option>
+          <option>🇵🇾 Paraguay</option>
+          <option>🇮🇹 Italia</option>
+          <option>🇳🇱 Países Bajos</option>
+          <option>🇧🇪 Bélgica</option>
+          <option>🇭🇷 Croacia</option>
+          <option>🇲🇦 Marruecos</option>
+          <option>🇸🇳 Senegal</option>
+          <option>🇳🇬 Nigeria</option>
+          <option>🇯🇵 Japón</option>
+          <option>🇰🇷 Corea del Sur</option>
+          <option>🇦🇺 Australia</option>
+          <option>🇨🇦 Canadá</option>
+          <option>🇨🇷 Costa Rica</option>
+          <option>🇵🇦 Panamá</option>
+          <option>🇭🇳 Honduras</option>
+          <option>🇯🇲 Jamaica</option>
+          <option>🇨🇭 Suiza</option>
+          <option>🇵🇱 Polonia</option>
+          <option>🇹🇷 Turquía</option>
+          <option>🇩🇰 Dinamarca</option>
+          <option>🇦🇹 Austria</option>
+          <option>🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escocia</option>
+          <option>🇭🇹 Haití</option>
+          <option>🇶🇦 Qatar</option>
+          <option>🇸🇦 Arabia Saudí</option>
+          <option>🇮🇷 Irán</option>
+          <option>🇩🇿 Argelia</option>
+          <option>🇿🇦 Sudáfrica</option>
+          <option>🇨🇲 Camerún</option>
+          <option>🇬🇭 Ghana</option>
+          <option>🇺🇿 Uzbekistán</option>
+          <option>🇧🇦 Bosnia</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>📸 Tu foto para la estampita</h3>
+      <div class="photo-upload-area">
+        <div class="photo-preview-wrap" id="photo-wrap" onclick="document.getElementById('f-foto').click()">
+          <div>
+            <div class="photo-icon">📷</div>
+            <div class="photo-hint">Toca para agregar</div>
+          </div>
+        </div>
+        <button class="btn-photo" onclick="document.getElementById('f-foto').click()">
+          📷 Tomar / subir foto
+        </button>
+        <input type="file" id="f-foto" accept="image/*" capture="user" style="display:none" onchange="loadPhoto(event)">
+      </div>
+    </div>
+
+    <button class="btn-submit" onclick="submitForm()">
+      ✅ ¡Registrarme!
+    </button>
+
+  </div>
+</div>
+
+<!-- ════════════ SCREEN 3: CONFIRMACIÓN ════════════ -->
+<div id="s-confirm" class="screen">
+  <div class="confirm-inner">
+
+    <div class="confirm-circle" id="confirm-circle">
+      <div class="no-photo">⚽</div>
+    </div>
+
+    <div class="confirm-name" id="confirm-name">—</div>
+    <div class="confirm-team" id="confirm-team">—</div>
+
+    <div class="confirm-card">
+      <div class="ball">🏆</div>
+
+      <div class="confirm-cta">
+        Asiste este<br>
+        <em>viernes 5 de junio</em><br>
+        al Servicio Juvenil
+      </div>
+
+      <div class="confirm-date">📍 Centro Evangelístico Id y Haced Discípulos</div>
+
+      <div class="confirm-detail">
+        Preséntate y recibe tu estampita<br>
+        Panini personalizada del Mundial 2026
+      </div>
+
+      <div class="confirm-sticker-badge">
+        🎴 Tu estampita te espera
+      </div>
+    </div>
+
+    <p class="confirm-verse">
+      "Id y haced discípulos a todas las naciones"<br>
+      <strong style="color:#5DCAA5">Mateo 28:19</strong><br>
+      — así como el Mundial une 48 naciones,<br>el evangelio no tiene fronteras.
+    </p>
+
+    <button class="btn-otro" onclick="resetAll()">
+      ↩ Registrar otro joven
+    </button>
+
+    <div class="counter-badge" id="counter-badge"></div>
+
+  </div>
+</div>
+
+<script>
+let photoData = null;
+let count = 0;
+
+function showHero() {
+  setScreen('s-hero');
+}
+
+function showForm() {
+  setScreen('s-form');
+}
+
+function setScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function loadPhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    photoData = ev.target.result;
+    const wrap = document.getElementById('photo-wrap');
+    wrap.innerHTML = '<img src="' + photoData + '" alt="foto">';
+    wrap.classList.add('has-photo');
+  };
+  reader.readAsDataURL(file);
+}
+
+function submitForm() {
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const tel = document.getElementById('f-tel').value.trim();
+  const equipo = document.getElementById('f-equipo').value;
+
+  if (!nombre) { alert('Por favor escribe tu nombre'); return; }
+  if (!tel) { alert('Por favor escribe tu teléfono'); return; }
+  if (!equipo) { alert('Por favor elige tu equipo favorito'); return; }
+
+  // Confirm circle
+  const circle = document.getElementById('confirm-circle');
+  if (photoData) {
+    circle.innerHTML = '<img src="' + photoData + '" alt="foto">';
+  } else {
+    circle.innerHTML = '<div class="no-photo">' + equipo.split(' ')[0] + '</div>';
+  }
+
+  document.getElementById('confirm-name').textContent = nombre;
+  document.getElementById('confirm-team').textContent = equipo + ' · ¡Registrado!';
+
+  count++;
+  document.getElementById('counter-badge').textContent = count > 1 ? count + ' jóvenes registrados hoy 🔥' : '¡Primer registro del día!';
+
+  setScreen('s-confirm');
+}
+
+function resetAll() {
+  photoData = null;
+  document.getElementById('f-nombre').value = '';
+  document.getElementById('f-tel').value = '';
+  document.getElementById('f-equipo').value = '';
+  const wrap = document.getElementById('photo-wrap');
+  wrap.innerHTML = '<div><div class="photo-icon">📷</div><div class="photo-hint">Toca para agregar</div></div>';
+  wrap.classList.remove('has-photo');
+  document.getElementById('f-foto').value = '';
+  setScreen('s-form');
+}
+</script>
+</body>
+</html>
